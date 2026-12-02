@@ -6,7 +6,7 @@ MPV (Mínimo Produto Viável) de um **relatório estatístico de dados abertos**
 O projeto analisa a qualidade dos grãos de café de **17 produtores do Distrito Federal** (51 amostras) e aponta
 falhas e melhorias com base no **ODS 12 – Consumo e Produção Responsáveis**.
 
-🔗 **Versão pública (GitHub Pages):** `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/` *(trocar depois de publicar)*
+🔗 **Versão pública (GitHub Pages):** https://vinicin1109.github.io/cafe-qualidade-ods12/
 
 ---
 
