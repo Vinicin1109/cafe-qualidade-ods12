@@ -1,0 +1,8 @@
+# compilados
+build/
+dist/
+*.class
+# NetBeans
+nbproject/private/
+# driver (cada um baixa o seu; veja app-web/lib/LEIA-ME.txt)
+*.jar

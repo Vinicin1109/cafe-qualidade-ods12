@@ -1,0 +1,3 @@
+Copie para esta pasta o driver do MySQL: mysql-connector-j-XX.X.X.jar
+(o mesmo que vocês já usam no projeto desktop).
+Download: https://dev.mysql.com/downloads/connector/j/ -> Platform Independent -> ZIP

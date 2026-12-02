@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qualidade do Café do DF – Relatório Estatístico (ODS 12)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="logo">☕</span>
+    <div>
+      <h1>Qualidade do Café do DF</h1>
+      <p>Relatório estatístico de dados abertos · Gestão da Qualidade · ODS 12</p>
+    </div>
+  </div>
+  <span id="modo" class="modo">carregando…</span>
+</header>
+
+<nav class="abas" id="abas">
+  <button data-aba="inicio" class="ativa">Início</button>
+  <button data-aba="dados">Dados (CRUD)</button>
+  <button data-aba="estatistica">Estatística</button>
+  <button data-aba="regressao">Regressão</button>
+  <button data-aba="diagnostico">Diagnóstico de Qualidade</button>
+  <button data-aba="sobre">Sobre</button>
+</nav>
+
+<main>
+  <!-- ============================== INÍCIO -->
+  <section id="inicio" class="aba ativa">
+    <div class="intro">
+      <div>
+        <h2>Para que serve este relatório?</h2>
+        <p>Ajudar produtores de café do Distrito Federal, técnicos e a comunidade a <strong>enxergar a qualidade
+          dos grãos</strong>, encontrar <strong>falhas</strong> e priorizar <strong>melhorias</strong> com base em dados
+          abertos da Embrapa. Os indicadores conversam com o <strong>ODS 12 – Consumo e Produção Responsáveis</strong>:
+          aproveitar melhor a matéria-prima e reduzir perdas na produção.</p>
+      </div>
+      <div class="ods"><span>12</span><small>CONSUMO E<br>PRODUÇÃO<br>RESPONSÁVEIS</small></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grade2">
+      <div class="cartao"><h3>Aproveitamento dos grãos por produtor (peneiras 16 a 19)</h3><div class="graf" style="height:300px"><canvas id="gAproveitamento"></canvas></div>
+        <p class="nota">Aproveitamento = % de grãos retidos nas peneiras 16, 17, 18 e 19. O restante são grãos menores (perda de valor).</p></div>
+      <div class="cartao"><h3>Situação dos produtores</h3><div class="graf" style="height:300px"><canvas id="gSituacao"></canvas></div>
+        <p class="nota">Critérios na aba <em>Diagnóstico de Qualidade</em>.</p></div>
+    </div>
+  </section>
+
+  <!-- ============================== DADOS -->
+  <section id="dados" class="aba">
+    <div class="cartao">
+      <h3 id="tituloForm">Nova amostra</h3>
+      <p id="avisoSomenteLeitura" class="aviso oculto">Versão pública: os dados são somente leitura. Para inserir, alterar e
+        excluir, rode a aplicação Java conectada ao MySQL.</p>
+      <form id="form" class="form">
+        <input type="hidden" name="registro">
+        <label>Código da amostra*<input name="codigo_amostra" maxlength="20" placeholder="AG24-018" required></label>
+        <div id="camposNumericos" class="campos"></div>
+        <div class="botoes">
+          <button type="submit" class="prim">Salvar</button>
+          <button type="button" id="btnLimpar">Limpar</button>
+        </div>
+      </form>
+    </div>
+    <div class="cartao">
+      <div class="linha">
+        <h3>Amostras (<span id="qtd">0</span>)</h3>
+        <input id="busca" placeholder="Filtrar por código (ex.: AG24-005)">
+      </div>
+      <div class="rolagem"><table id="tabelaDados"></table></div>
+    </div>
+  </section>
+
+  <!-- ============================== ESTATÍSTICA -->
+  <section id="estatistica" class="aba">
+    <div class="cartao">
+      <h3>Estatística descritiva <small id="origemCalculo"></small></h3>
+      <div class="rolagem"><table id="tabelaDescritiva"></table></div>
+      <p class="nota">Variância e desvio padrão amostrais (n − 1). CV = desvio padrão ÷ média × 100. Moda: valor(es) que mais se repete(m).</p>
+    </div>
+    <div class="cartao">
+      <div class="linha"><h3>Tabela de frequência e histograma</h3>
+        <label>Variável <select id="selFreq"></select></label></div>
+      <div class="grade2">
+        <div class="rolagem"><table id="tabelaFreq"></table>
+          <p class="nota">Número de classes pela regra de Sturges: k = 1 + 3,322·log(n).</p></div>
+        <div class="graf" style="height:300px"><canvas id="gHistograma"></canvas></div>
+      </div>
+    </div>
+    <div class="cartao">
+      <div class="linha"><h3>Média por produtor (desigualdades)</h3>
+        <label>Variável <select id="selProdutor"></select></label></div>
+      <div class="graf" style="height:340px"><canvas id="gProdutor"></canvas></div>
+      <p class="nota" id="textoProdutor"></p>
+    </div>
+  </section>
+
+  <!-- ============================== REGRESSÃO -->
+  <section id="regressao" class="aba">
+    <div class="cartao">
+      <div class="linha"><h3>Regressão linear simples</h3>
+        <div><label>X (independente) <select id="selX"></select></label>
+             <label>Y (dependente) <select id="selY"></select></label></div></div>
+      <div class="grade2 g-reg">
+        <div class="graf" style="height:430px"><canvas id="gRegressao"></canvas></div>
+        <div id="textoRegressao" class="resultado"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DIAGNÓSTICO -->
+  <section id="diagnostico" class="aba">
+    <div class="cartao">
+      <h3>Critérios de falha (editáveis)</h3>
+      <p class="nota">Altere os limites e o diagnóstico é refeito na hora. Os valores padrão são premissas do estudo, não normas oficiais.</p>
+      <div class="criterios" id="criterios"></div>
+    </div>
+    <div class="grade2">
+      <div class="cartao"><h3>Pareto das falhas</h3><div class="graf" style="height:340px"><canvas id="gPareto"></canvas></div></div>
+      <div class="cartao"><h3>Indicadores ODS 12 – uso da matéria-prima</h3><div id="indicadoresOds"></div></div>
+    </div>
+    <div class="cartao">
+      <h3>Diagnóstico por produtor</h3>
+      <div class="rolagem"><table id="tabelaDiag"></table></div>
+    </div>
+    <div class="cartao">
+      <h3>Sugestões de melhoria (5W2H resumido)</h3>
+      <div class="rolagem"><table id="tabelaAcoes"></table></div>
+    </div>
+  </section>
+
+  <!-- ============================== SOBRE -->
+  <section id="sobre" class="aba">
+    <div class="cartao texto">
+      <h3>Sobre o projeto</h3>
+      <p><strong>Trabalho de Extensão – 4º semestre (Fatec São Bernardo do Campo).</strong> MPV de relatório estatístico de dados
+        abertos sobre meio ambiente e gestão da qualidade, integrando Administração de Banco de Dados, Linguagem de Programação II,
+        Estatística e Gestão da Qualidade e Ambiental.</p>
+      <h4>Fonte dos dados</h4>
+      <p>CELESTINO, S. M. C. <em>Dados edafoclimáticos do DF e qualidade de café</em>. Embrapa Café, 2026. Redape.
+        <a href="https://doi.org/10.48432/T4KNVL" target="_blank" rel="noopener">doi:10.48432/T4KNVL</a> (licença CC BY-NC 4.0).
+        51 amostras de café de 17 produtores do Distrito Federal (3 repetições cada).</p>
+      <h4>Como funciona</h4>
+      <ul>
+        <li><strong>Versão com servidor:</strong> aplicação Java conectada ao MySQL. Permite inserir, alterar e excluir amostras, e as estatísticas são calculadas em Java.</li>
+        <li><strong>Versão pública (GitHub Pages):</strong> mesmo site, com os dados exportados do banco. As estatísticas são calculadas em JavaScript, com as mesmas fórmulas.</li>
+      </ul>
+      <h4>Equipe</h4>
+      <p>Nome do Autor 1 – RA · Nome do Autor 2 – RA · Nome do Autor 3 – RA</p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<footer>Dados: Embrapa Café / Redape (CC BY-NC 4.0) · Gráficos: Chart.js (MIT) · Projeto acadêmico sem fins comerciais</footer>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="stats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
