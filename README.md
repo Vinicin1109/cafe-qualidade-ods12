@@ -79,8 +79,9 @@ Abra `planilha/Planilha_Qualidade_Cafe.xlsx` no Excel. Células amarelas são ed
 Java 8+ (JDK, `com.sun.net.httpserver`, JDBC) · MySQL 8 · HTML, CSS e JavaScript · [Chart.js](https://www.chartjs.org/) 4 (licença MIT, em `public/vendor/`) · Excel
 
 ## Equipe
-- Nome do Autor 1 – RA
-- Nome do Autor 2 – RA
-- Nome do Autor 3 – RA
+- Vinicius Cruz
+- Bruno Francelino
+- Felipe dos Santos
+- Carlos Eduardo
 
 Projeto acadêmico, sem fins comerciais.
